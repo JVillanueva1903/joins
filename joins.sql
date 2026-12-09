@@ -1,11 +1,27 @@
-List the product id, product name, unit price and category name of all products.
-Order by category name and within that, by product name.
+#Question 1. List the product id, product name, unit price and category name of all products. Order by category name and within that, by product name.
+SELECT
+    p.ProductID,
+    p.ProductName,
+    p.UnitPrice,
+    c.CategoryName AS Category
+FROM Products p
+INNER JOIN Categories c
+    ON p.CategoryID = c.CategoryID
+ORDER BY p.ProductName;
 
-2. List the product id, product name, unit price and supplier name of all products
-that cost more than $75. Order by product name.
+#Question 2. List the product id, product name, unit price and supplier name of all products that cost more than $75. Order by product name.
+SELECT
+    p.ProductID,
+    p.ProductName,
+    p.UnitPrice,
+    s.CompanyName AS SupplierName
+FROM Products p
+INNER JOIN Suppliers s
+    ON p.SupplierID = s.SupplierID
+WHERE p.UnitPrice > 75
+ORDER BY p.ProductName;
 
-3. List the product id, product name, unit price, category name, and supplier name
-of every product. Order by product name.
+#question 3. List the product id, product name, unit price, category name, and supplier name of every product. Order by product name.
 
 4. What is the product name(s) and categories of the most expensive products?
 HINT: Find the max price in a subquery and then use that in your more complex
